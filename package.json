@@ -1,0 +1,11 @@
+{
+  "name": "zhuanke-volunteer-reference",
+  "version": "1.0.0",
+  "description": "山东/江苏专科院校志愿参考平台，支持从官网抓取并更新数据",
+  "scripts": {
+    "start": "node server.js",
+    "scrape": "node scripts/scrape-schools.js",
+    "test": "node --test"
+  },
+  "private": true
+}

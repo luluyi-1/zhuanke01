@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>专科志愿参考</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">高考志愿参考平台</p>
+          <h1>山东 · 江苏专科院校速查</h1>
+          <p class="hero-text">
+            查看分数线、城市、校园环境与周边情况，帮助你快速做出报考参考。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="compactToggle" class="refresh-btn">切换极简版</button>
+          <button id="copyLinkBtn" class="refresh-btn">复制分享链接</button>
+          <button id="refreshData" class="refresh-btn">更新官网数据</button>
+          <p id="shareHint" class="last-updated">可在当前设备或局域网访问</p>
+          <p id="lastUpdated" class="last-updated">尚未更新</p>
+          <p id="fetchStatus" class="last-updated">准备抓取学校官网信息</p>
+        </div>
+      </header>
+
+      <section class="filters card">
+        <div class="filter-group">
+          <label for="province">省份</label>
+          <select id="province">
+            <option value="全部">全部</option>
+            <option value="山东">山东</option>
+            <option value="江苏">江苏</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="city">城市</label>
+          <select id="city">
+            <option value="全部">全部</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="score">最低分数线</label>
+          <input id="score" type="range" min="300" max="700" step="10" value="300" />
+          <span id="scoreValue">300+</span>
+        </div>
+
+        <div class="filter-group checkbox-group">
+          <label>
+            <input id="favoritesOnly" type="checkbox" />
+            只看收藏
+          </label>
+        </div>
+
+        <div class="filter-group search-group">
+          <label for="search">检索院校</label>
+          <input id="search" type="text" placeholder="输入院校名称" />
+        </div>
+      </section>
+
+      <main class="main-grid">
+        <section class="card list-card">
+          <div class="list-header">
+            <h2>院校列表</h2>
+            <span id="resultCount">0 所</span>
+          </div>
+          <div id="schoolList" class="school-list"></div>
+        </section>
+
+        <aside class="card detail-card">
+          <div class="wishlist-block">
+            <div class="list-header">
+              <h2>我的志愿清单</h2>
+              <span id="wishlistCount">0 所</span>
+            </div>
+            <div id="wishlist" class="wishlist-list"></div>
+          </div>
+
+          <div id="detailPanel" class="detail-panel">
+            <p class="empty-tip">请选择一所院校查看详情。</p>
+          </div>
+
+          <div class="suggestion-block">
+            <div class="list-header">
+              <h2>报考建议</h2>
+            </div>
+            <div id="suggestionResult" class="compare-result"></div>
+          </div>
+
+          <div class="recommend-block">
+            <div class="list-header">
+              <h2>冲稳保推荐</h2>
+            </div>
+            <div class="compare-controls">
+              <label for="scoreInput">输入你的分数</label>
+              <input id="scoreInput" type="number" min="300" max="700" value="400" />
+              <label for="cityInput">选择城市</label>
+              <select id="cityInput">
+                <option value="全部">全部</option>
+              </select>
+              <label for="majorInput">选择专业方向</label>
+              <select id="majorInput">
+                <option value="全部">全部</option>
+              </select>
+            </div>
+            <div id="recommendResult" class="compare-result"></div>
+          </div>
+
+          <div class="template-block">
+            <div class="list-header">
+              <h2>志愿模板</h2>
+            </div>
+            <div id="templateResult" class="compare-result"></div>
+          </div>
+
+          <div class="template-block">
+            <div class="list-header">
+              <h2>填报文案</h2>
+            </div>
+            <div id="copyTextResult" class="compare-result"></div>
+          </div>
+
+          <div class="compare-block">
+            <div class="list-header">
+              <h2>院校对比</h2>
+            </div>
+            <div class="compare-controls">
+              <select id="compareA">
+                <option value="">选择院校 A</option>
+              </select>
+              <select id="compareB">
+                <option value="">选择院校 B</option>
+              </select>
+            </div>
+            <div id="compareResult" class="compare-result"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
